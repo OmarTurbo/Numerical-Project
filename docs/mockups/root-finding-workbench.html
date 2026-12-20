@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Root-Finding Workbench Mockup</title>
+  <style>
+    :root { color-scheme: light; --ink:#172033; --muted:#667085; --line:#dbe2ea; --panel:#fff; --soft:#f4f7fb; --blue:#2563eb; --green:#087443; --green-bg:#e9f8ef; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:#eef3f8; color:var(--ink); font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif; }
+    .app { max-width:1180px; margin:0 auto; padding:32px 20px 48px; }
+    header { margin-bottom:24px; }
+    .eyebrow { color:var(--blue); font-size:12px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; }
+    h1,h2,h3,p { margin-top:0; } h1 { margin-bottom:6px; font-size:clamp(28px,4vw,42px); letter-spacing:-.04em; } h2 { font-size:19px; margin-bottom:4px; } h3 { font-size:15px; margin-bottom:12px; }
+    .intro { color:var(--muted); max-width:720px; }
+    .layout { display:grid; grid-template-columns:minmax(0,1.05fr) minmax(340px,.95fr); gap:20px; align-items:start; }
+    .panel { background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:22px; box-shadow:0 8px 24px rgba(23,32,51,.05); }
+    .panel + .panel { margin-top:20px; }
+    .section-head { display:flex; justify-content:space-between; gap:16px; border-bottom:1px solid var(--line); padding-bottom:14px; margin-bottom:18px; }
+    .section-note { color:var(--muted); font-size:13px; }
+    label { display:block; font-weight:700; margin-bottom:6px; }
+    input, select { width:100%; border:1px solid #c7d1dd; border-radius:9px; padding:11px 12px; color:var(--ink); background:#fff; font:inherit; }
+    input:focus, select:focus, button:focus { outline:3px solid #bfdbfe; outline-offset:2px; border-color:var(--blue); }
+    .equation { font:600 18px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .hint { color:var(--muted); font-size:13px; margin:7px 0 13px; }
+    .tools { display:flex; flex-wrap:wrap; gap:7px; }
+    .tool { border:1px solid #cbd5e1; background:var(--soft); border-radius:7px; padding:6px 10px; cursor:pointer; font:600 13px ui-monospace,monospace; }
+    .tool:hover { border-color:var(--blue); color:var(--blue); }
+    .fields { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:17px; }
+    .full { grid-column:1/-1; }
+    .actions { display:flex; gap:10px; margin-top:20px; }
+    button.primary, button.secondary { border:0; border-radius:9px; padding:11px 16px; font-weight:800; cursor:pointer; font:inherit; }
+    button.primary { color:#fff; background:var(--blue); } button.secondary { color:#344054; background:#e8edf3; }
+    .status { display:flex; align-items:flex-start; gap:12px; padding:14px; background:var(--green-bg); color:var(--green); border-radius:10px; margin-bottom:18px; }
+    .status strong { display:block; } .status span { display:block; font-size:13px; }
+    .metrics { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:18px; }
+    .metric { background:var(--soft); border-radius:10px; padding:12px; } .metric small { display:block; color:var(--muted); } .metric strong { font-size:18px; }
+    .table-wrap { overflow:auto; border:1px solid var(--line); border-radius:10px; } table { width:100%; border-collapse:collapse; min-width:430px; font-size:13px; } th,td { text-align:right; padding:10px 12px; border-bottom:1px solid var(--line); } th { background:var(--soft); color:var(--muted); font-size:12px; } th:first-child,td:first-child { text-align:left; } tr:last-child td { border-bottom:0; }
+    @media (max-width:800px) { .layout { grid-template-columns:1fr; } }
+    @media (max-width:480px) { .app { padding:22px 12px 32px; } .panel { padding:17px; border-radius:12px; } .fields,.metrics { grid-template-columns:1fr; } .full { grid-column:auto; } }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header>
+      <div class="eyebrow">Numerical methods · learning project</div>
+      <h1>Root-Finding Workbench</h1>
+      <p class="intro">Enter an equation, choose a method, and inspect how the approximation moves toward a root. Results are estimates, not exact answers.</p>
+    </header>
+
+    <div class="layout">
+      <section class="panel" aria-labelledby="setup-title">
+        <div class="section-head"><div><h2 id="setup-title">Set up a calculation</h2><div class="section-note">Start with an equation and the information your method needs.</div></div><span class="eyebrow">01</span></div>
+        <label for="equation">Equation f(x)</label>
+        <input id="equation" class="equation" value="x^2 - 4" aria-describedby="syntax-help">
+        <p id="syntax-help" class="hint">Use explicit multiplication: <code>2*x</code>. Supported examples: <code>sin(x)</code>, <code>sqrt(x)</code>, <code>x^2</code>.</p>
+        <h3>Insert a symbol</h3>
+        <div class="tools" aria-label="Equation helper buttons">
+          <button class="tool" type="button">x</button><button class="tool" type="button">+</button><button class="tool" type="button">−</button><button class="tool" type="button">×</button><button class="tool" type="button">÷</button><button class="tool" type="button">^</button><button class="tool" type="button">( )</button><button class="tool" type="button">sqrt( )</button><button class="tool" type="button">sin( )</button><button class="tool" type="button">cos( )</button>
+        </div>
+        <div class="fields">
+          <div class="full"><label for="method">Numerical method</label><select id="method"><option>Bisection</option><option>False Position</option><option>Secant</option><option>Newton</option></select></div>
+          <div><label for="first">Lower endpoint a</label><input id="first" value="0"></div>
+          <div><label for="second">Upper endpoint b</label><input id="second" value="3"></div>
+          <div><label for="tolerance">Error tolerance</label><input id="tolerance" value="0.0001"></div>
+          <div><label for="iterations">Maximum iterations</label><input id="iterations" value="50"></div>
+        </div>
+        <div class="actions"><button class="primary" type="button">Run calculation</button><button class="secondary" type="button">Reset</button></div>
+      </section>
+
+      <section class="panel" aria-labelledby="result-title">
+        <div class="section-head"><div><h2 id="result-title">Calculation result</h2><div class="section-note">Bisection · x² − 4</div></div><span class="eyebrow">02</span></div>
+        <div class="status"><div>✓</div><div><strong>Tolerance reached</strong><span>The estimate changed by less than 0.0001.</span></div></div>
+        <div class="metrics"><div class="metric"><small>Approximate root</small><strong>2.0000</strong></div><div class="metric"><small>f(root)</small><strong>0.0000</strong></div><div class="metric"><small>Iterations</small><strong>15</strong></div></div>
+        <h3>Iteration history</h3>
+        <div class="table-wrap"><table><thead><tr><th>Iteration</th><th>Estimate</th><th>f(x)</th><th>Error</th></tr></thead><tbody><tr><td>1</td><td>1.500000</td><td>-1.750000</td><td>—</td></tr><tr><td>2</td><td>2.250000</td><td>1.062500</td><td>0.750000</td></tr><tr><td>3</td><td>1.875000</td><td>-0.484375</td><td>0.375000</td></tr><tr><td>…</td><td>2.000012</td><td>0.000048</td><td>0.000061</td></tr></tbody></table></div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Numerical Project</title>
+    <!-- CSS link -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main>
+
+        <header>
+            <h1>Root-Finding Workbench</h1>
+            <p>Enter an equation, choose a method, and inspect how the approximation moves toward a root. Results are
+                estimates,
+                not exact answers.</p>
+        </header>
+
+        <div class="layout">
+
+
+            <form action="#" class="panel">
+                <div>
+                    <h3>Set up a calculation</h3>
+                    <p>Start with an equation and the information your method needs.</p>
+                </div>
+                <section>
+                    <label for="equ">Equation f(x)</label>
+                    <input type="text" name="equation" id="equ">
+                    <p>Use explicit multiplication: 2*x. Supported examples: sin(x), sqrt(x), x^2.</p>
+
+                    <label>Insert a symbol</label>
+                    <button type="button">x</button>
+                    <button type="button">+</button>
+                    <button type="button">-</button>
+                    <button type="button">÷</button>
+                    <button type="button">^</button>
+                    <button type="button">( )</button>
+                    <button type="button">sqrt( )</button>
+                    <button type="button">sin( )</button>
+                    <button type="button">cos( )</button>
+                </section>
+                <div>
+                    <div>
+                        <label>Numerical method</label>
+                        <select name="methods" id="method">
+                            <option value="secant">Secant</option>
+                            <option value="false-position">False Position</option>
+                            <option value="bisection">Bisection</option>
+                            <option value="newton">Newton</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="lower-endpoint">Lower endpoint a</label>
+                        <input name="lower-endpoint" id="lower-endpoint" type="number">
+                        <label for="upper-endpoint">Upper endpoint b</label>
+                        <input name="upper-endpoint" id="upper-endpoint" type="number">
+                        <label for="error-tolerance">Error tolerance</label>
+                        <input name="error-tolerance" id="error-tolerance" type="number">
+                        <label for="maximum-iterations">Maximum iterations</label>
+                        <input name="maximum-iterations" id="maximum-iterations" type="number">
+                    </div>
+                    <button type="submit">Run Calculation</button>
+                    <button type="reset">Reset</button>
+                </div>
+            </form>
+
+            <section class="panel">
+                <h3>Calculation Result</h3>
+                <code>bisection: x² − 4</code>
+                <div>
+                    <span>icon</span>
+                    <h4>Tolerance reached</h4>
+                    <p>The estimate changed by less than 0.0001.</p>
+                </div>
+                <div>
+                    <p>Approximate root</p>
+                    <strong>2.00000</strong>
+                </div>
+                <div>
+                    <p>f(root)</p>
+                    <strong>0.0000</strong>
+                </div>
+                <div>
+                    <p>Iterations</p>
+                    <strong>15</strong>
+                </div>
+                <div>
+                    <h5>Iteration history</h5>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Iteration</th>
+                                <th>Estimate</th>
+                                <th>f(x)</th>
+                                <th>Error</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr>
+                                <td>1</td>
+                                <td>1.5</td>
+                                <td>-1.75</td>
+                                <td>—</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+
+    </main>
+
+    <script src="src/main.js" type="module"></script>
+</body>
+
+</html>
