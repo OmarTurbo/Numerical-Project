@@ -48,24 +48,24 @@
                     <div>
                         <label>Numerical method</label>
                         <select name="methods" id="method">
-                            <option value="secant">Secant</option>
                             <option value="false-position">False Position</option>
                             <option value="bisection">Bisection</option>
+                            <option value="secant">Secant</option>
                             <option value="newton">Newton</option>
                         </select>
                     </div>
                     <div>
-                        <label for="lower-endpoint">Lower endpoint a</label>
-                        <input name="lower-endpoint" id="lower-endpoint" type="number">
-                        <label for="upper-endpoint">Upper endpoint b</label>
-                        <input name="upper-endpoint" id="upper-endpoint" type="number">
+                        <label for="lower-endpoint" class="lower-endpoint-label">Lower endpoint a</label>
+                        <input name="lower-endpoint" class="endpoint-input" id="lower-endpoint" type="number">
+                        <label for="upper-endpoint" class="upper-endpoint-label">Upper endpoint b</label>
+                        <input name="upper-endpoint" class="endpoint-input" id="upper-endpoint" type="number">
                         <label for="error-tolerance">Error tolerance</label>
                         <input name="error-tolerance" id="error-tolerance" type="number">
                         <label for="maximum-iterations">Maximum iterations</label>
                         <input name="maximum-iterations" id="maximum-iterations" type="number">
                     </div>
-                    <button type="submit">Run Calculation</button>
-                    <button type="reset">Reset</button>
+                    <button type="submit">Calculate</button>
+                    <button  type="reset">Reset</button>
                 </div>
             </form>
 

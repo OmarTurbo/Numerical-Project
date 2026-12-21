@@ -1,8 +1,10 @@
 const form = document.querySelector("form");
 const equationInput = document.querySelector("#equ");
 const methodSelect = document.querySelector("#method");
-const lowerEndpointLabel = document.querySelector('label[for="lower-endpoint"]');
-const upperEndpointLabel = document.querySelector('label[for="upper-endpoint"]');
+const lowerEndpointInput = document.querySelector('#lower-endpoint');
+const upperEndpointInput = document.querySelector('#upper-endpoint');
+const lowerEndpointLabel = document.querySelector('.lower-endpoint-label');
+const upperEndpointLabel = document.querySelector('.upper-endpoint-label');
 
 const state = {
     equation: "",
@@ -12,6 +14,7 @@ const state = {
 };
 
 form.addEventListener("submit", handleSubmit);
+form.addEventListener("reset", handleReset);
 methodSelect.addEventListener("change", handleMethodChange);
 
 function handleSubmit(event) {
@@ -27,6 +30,8 @@ function handleSubmit(event) {
 
 function handleMethodChange() {
     state.method = methodSelect.value;
+    upperEndpointLabel.style.display = "block";
+    upperEndpointInput.style.display = "block";
     updateStartingValueLabels(state.method);
 
     console.log("Selected method:", state.method);
@@ -41,10 +46,22 @@ function updateStartingValueLabels(method) {
 
     if (method === "newton") {
         lowerEndpointLabel.textContent = "Initial estimate x₀";
-        upperEndpointLabel.textContent = "Unused for Newton's method";
+        upperEndpointLabel.style.display = "none";
+        upperEndpointInput.style.display = "none";
         return;
     }
 
     lowerEndpointLabel.textContent = "Lower endpoint a";
     upperEndpointLabel.textContent = "Upper endpoint b";
+}
+
+function handleReset() {
+    equationInput.value = "";
+    methodSelect.value = "false-position";
+    lowerEndpointInput.value = "";
+    upperEndpointInput.value = "";
+    lowerEndpointLabel.textContent = "Lower endpoint a";
+    upperEndpointLabel.textContent = "Upper endpoint b";
+    upperEndpointLabel.style.display = "block";
+    upperEndpointInput.style.display = "block";
 }
