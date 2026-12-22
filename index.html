@@ -23,26 +23,35 @@
         <div class="layout">
 
 
-            <form action="#" class="panel">
+            <form action="#" class="panel" novalidate>
                 <div>
                     <h3>Set up a calculation</h3>
                     <p>Start with an equation and the information your method needs.</p>
                 </div>
                 <section>
                     <label for="equ">Equation f(x)</label>
-                    <input type="text" name="equation" id="equ">
-                    <p>Use explicit multiplication: 2*x. Supported examples: sin(x), sqrt(x), x^2.</p>
+                    <input type="text" name="equation" id="equ" class="equation" value="x^2 - 4"
+                        aria-describedby="syntax-help" autocomplete="off">
+                    <p id="syntax-help">Use explicit multiplication: 2*x. Functions include sin(x), sqrt(x), x^2, log(x) (base 10), and ln(x) (natural log).</p>
 
                     <label>Insert a symbol</label>
-                    <button type="button">x</button>
-                    <button type="button">+</button>
-                    <button type="button">-</button>
-                    <button type="button">÷</button>
-                    <button type="button">^</button>
-                    <button type="button">( )</button>
-                    <button type="button">sqrt( )</button>
-                    <button type="button">sin( )</button>
-                    <button type="button">cos( )</button>
+                    <div class="tools" aria-label="Equation helper buttons">
+                        <button type="button" data-insert="x">x</button>
+                        <button type="button" data-insert="+">+</button>
+                        <button type="button" data-insert="-">-</button>
+                        <button type="button" data-insert="*">*</button>
+                        <button type="button" data-insert="/">÷</button>
+                        <button type="button" data-insert="^">^</button>
+                        <button type="button" data-insert="()" data-cursor-back="1">( )</button>
+                        <button type="button" data-insert="sqrt()" data-cursor-back="1">sqrt( )</button>
+                        <button type="button" data-insert="sin()" data-cursor-back="1">sin( )</button>
+                        <button type="button" data-insert="cos()" data-cursor-back="1">cos( )</button>
+                        <button type="button" data-insert="tan()" data-cursor-back="1">tan( )</button>
+                        <button type="button" data-insert="abs()" data-cursor-back="1">abs( )</button>
+                        <button type="button" data-insert="ln()" data-cursor-back="1">ln( )</button>
+                        <button type="button" data-insert="log()" data-cursor-back="1">log( )</button>
+                        <button type="button" data-insert="exp()" data-cursor-back="1">exp( )</button>
+                    </div>
                 </section>
                 <div>
                     <div>
@@ -56,60 +65,70 @@
                     </div>
                     <div>
                         <label for="lower-endpoint" class="lower-endpoint-label">Lower endpoint a</label>
-                        <input name="lower-endpoint" class="endpoint-input" id="lower-endpoint" type="number">
+                        <input name="lower-endpoint" class="endpoint-input" id="lower-endpoint" type="number"
+                            step="any" value="0">
                         <label for="upper-endpoint" class="upper-endpoint-label">Upper endpoint b</label>
-                        <input name="upper-endpoint" class="endpoint-input" id="upper-endpoint" type="number">
+                        <input name="upper-endpoint" class="endpoint-input" id="upper-endpoint" type="number"
+                            step="any" value="3">
                         <label for="error-tolerance">Error tolerance</label>
-                        <input name="error-tolerance" id="error-tolerance" type="number">
+                        <input name="error-tolerance" id="error-tolerance" type="number" step="any"
+                            value="0.0001">
                         <label for="maximum-iterations">Maximum iterations</label>
-                        <input name="maximum-iterations" id="maximum-iterations" type="number">
+                        <input name="maximum-iterations" id="maximum-iterations" type="number" step="1"
+                            min="1" value="50">
                     </div>
                     <button type="submit">Calculate</button>
                     <button  type="reset">Reset</button>
                 </div>
             </form>
 
-            <section class="panel">
-                <h3>Calculation Result</h3>
-                <code>bisection: x² − 4</code>
-                <div>
-                    <span>icon</span>
-                    <h4>Tolerance reached</h4>
-                    <p>The estimate changed by less than 0.0001.</p>
+            <section class="panel" id="result-panel" aria-labelledby="result-title" aria-live="polite">
+                <h3 id="result-title">Calculation Result</h3>
+                <code id="result-summary">No calculation yet</code>
+
+                <div class="status status-info" id="result-status">
+                    <span id="result-status-icon" aria-hidden="true">i</span>
+                    <div>
+                        <h4 id="result-status-title">Ready</h4>
+                        <p id="result-status-message">Enter an equation and choose a method.</p>
+                    </div>
                 </div>
-                <div>
-                    <p>Approximate root</p>
-                    <strong>2.00000</strong>
+
+                <div class="metrics">
+                    <div class="metric">
+                        <p>Approximate root</p>
+                        <strong id="result-root">—</strong>
+                    </div>
+                    <div class="metric">
+                        <p>f(root)</p>
+                        <strong id="result-fx">—</strong>
+                    </div>
+                    <div class="metric">
+                        <p>Iterations</p>
+                        <strong id="result-iterations">—</strong>
+                    </div>
                 </div>
-                <div>
-                    <p>f(root)</p>
-                    <strong>0.0000</strong>
-                </div>
-                <div>
-                    <p>Iterations</p>
-                    <strong>15</strong>
-                </div>
+
                 <div>
                     <h5>Iteration history</h5>
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Iteration</th>
-                                <th>Estimate</th>
-                                <th>f(x)</th>
-                                <th>Error</th>
-                            </tr>
-                        </thead>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Iteration</th>
+                                    <th>Estimate</th>
+                                    <th>f(x)</th>
+                                    <th>Error</th>
+                                </tr>
+                            </thead>
 
-                        <tbody>
-                            <tr>
-                                <td>1</td>
-                                <td>1.5</td>
-                                <td>-1.75</td>
-                                <td>—</td>
-                            </tr>
-                        </tbody>
-                    </table>
+                            <tbody id="history-body">
+                                <tr>
+                                    <td colspan="4">No iterations yet.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
             </section>
         </div>

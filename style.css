@@ -135,6 +135,22 @@ form section button:hover {
     color: var(--color-primary);
 }
 
+.equation {
+    font-family: var(--font-code);
+    font-weight: 600;
+}
+
+.tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+input.input-error {
+    border-color: #b42318;
+    background-color: #fef3f2;
+}
+
 form > div:nth-child(3) > div:nth-child(2) {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -177,7 +193,7 @@ form > div:nth-child(3) > button[type="reset"] {
     color: #344054;
 }
 
-.layout > section > div:nth-of-type(1) {
+.status {
     display: flex;
     gap: var(--space-md);
     align-items: flex-start;
@@ -188,26 +204,66 @@ form > div:nth-child(3) > button[type="reset"] {
     color: var(--color-success);
 }
 
-.layout > section > div:nth-of-type(1) h4,
-.layout > section > div:nth-of-type(1) p {
+.status h4,
+.status p {
     margin-bottom: var(--space-xs);
 }
 
-.layout > section > div:nth-of-type(2),
-.layout > section > div:nth-of-type(3),
-.layout > section > div:nth-of-type(4) {
-    display: inline-block;
-    width: 31%;
+.status p {
+    color: inherit;
+}
+
+.status-success {
+    background-color: var(--color-success-background);
+    color: var(--color-success);
+}
+
+.status-error {
+    background-color: #fef3f2;
+    color: #b42318;
+}
+
+.status-warning {
+    background-color: #fffaeb;
+    color: #b54708;
+}
+
+.status-info {
+    background-color: #eff6ff;
+    color: #1d4ed8;
+}
+
+.metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: var(--space-md);
+}
+
+.metric {
     padding: 12px;
-    margin-right: 1%;
     border-radius: 10px;
     background-color: #f4f7fb;
 }
 
-.layout > section > div:nth-of-type(2) p,
-.layout > section > div:nth-of-type(3) p,
-.layout > section > div:nth-of-type(4) p {
+.metric p {
     margin-bottom: var(--space-xs);
+    color: var(--color-muted);
+}
+
+.metric strong {
+    font-size: 18px;
+}
+
+.table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+}
+
+#result-summary {
+    display: inline-block;
+    margin-bottom: var(--space-sm);
     color: var(--color-muted);
 }
 
@@ -256,11 +312,7 @@ td:first-child {
         grid-template-columns: 1fr;
     }
 
-    .layout > section > div:nth-of-type(2),
-    .layout > section > div:nth-of-type(3),
-    .layout > section > div:nth-of-type(4) {
-        display: block;
-        width: 100%;
-        margin: 8px 0;
+    .metrics {
+        grid-template-columns: 1fr;
     }
 }
